@@ -1,0 +1,1 @@
+We are hiring a Junior Machine Learning Engineer. The candidate should have Python, SQL, machine learning, supervised learning, feature engineering, data analysis, scikit-learn, model evaluation, statistics, Git and API development experience. Familiarity with NLP, LLMs, RAG, Docker and cloud platforms is a plus. Strong communication and problem-solving skills are required.

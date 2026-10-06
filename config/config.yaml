@@ -1,0 +1,16 @@
+project:
+  name: NLP Resume Intelligence
+  version: "1.0"
+
+llm:
+  provider: openai
+  model_env: OPENAI_MODEL
+
+matching:
+  tfidf_weight: 0.55
+  keyword_weight: 0.25
+  skill_weight: 0.20
+
+limits:
+  max_resume_chars: 12000
+  max_jd_chars: 10000

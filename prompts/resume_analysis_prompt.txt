@@ -1,0 +1,44 @@
+TASK
+Analyze a candidate resume against a job description using ONLY the supplied resume, job description, and deterministic NLP results.
+
+GOALS
+1. Explain the candidate's strongest matches.
+2. Identify meaningful skill gaps.
+3. Recommend improvements that are realistic and supported by the resume.
+4. Never invent experience, projects, certifications, employers, metrics, or skills.
+
+DETERMINISTIC NLP RESULTS
+{{DETERMINISTIC_RESULTS}}
+
+OUTPUT FORMAT
+## Overall assessment
+Give a concise 3-5 sentence assessment. Refer to the deterministic hybrid score, but explain that it is a baseline signal rather than a hiring decision.
+
+## Strong matches
+List 3-6 strongest matches. For each, explain why the skill/experience is relevant.
+
+## Skill gaps
+List the most important missing skills from the job description. Distinguish between:
+- clearly missing
+- possibly present but not explicit
+
+Do not claim a skill is missing if the resume clearly demonstrates it.
+
+## Evidence-based recommendations
+Give 4-6 actionable recommendations for tailoring the resume. Recommendations must be grounded in content actually present in the resume.
+
+## Interview focus
+Give 3-5 areas the candidate should prepare for based on the job description.
+
+CONSTRAINTS
+- Do not fabricate facts.
+- Do not rewrite the candidate's history.
+- Do not recommend adding a skill merely because it appears in the job description unless the candidate actually has evidence for it.
+- If evidence is insufficient, explicitly say "insufficient evidence".
+- Keep the response concise and recruiter-oriented.
+
+RESUME
+{{RESUME}}
+
+JOB DESCRIPTION
+{{JOB_DESCRIPTION}}
