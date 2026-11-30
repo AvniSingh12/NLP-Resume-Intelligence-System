@@ -61,9 +61,9 @@ The system deliberately separates deterministic NLP from LLM reasoning. The matc
 - The hybrid score is a baseline indicator, not a validated hiring probability.
 - LLM output depends on model quality and API availability.
 
-## Future work
-- Add sentence-transformer semantic embeddings.
-- Expand skill ontology and synonym mapping.
-- Evaluate against manually labelled resume–JD pairs.
-- Add explainable section-level matching.
+## Future Work
+
+- Expand the skill ontology and synonym mapping to improve skill extraction.
+- Evaluate matching and ranking performance using manually labelled resume–job description pairs.
+- Add explainable section-level matching to provide more detailed insights into candidate-job relevance.
 - Add multilingual resume support.
