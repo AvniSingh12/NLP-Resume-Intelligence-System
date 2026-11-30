@@ -28,6 +28,7 @@ Resume PDF/DOCX/TXT + Job Description
 - External prompt file
 - Configuration file
 - API key stored in environment variables
+- Semantic similarity using Sentence Transformers (all-MiniLM-L6-v2)
 
 ## Setup
 
