@@ -13,9 +13,12 @@ from app.nlp import (
     requirement_similarity,
 )
 from app.llm import analyze_with_llm
+from app.config import load_config
 
 
 load_dotenv()
+settings = load_config()
+weights = settings["matching"]
 
 st.set_page_config(
     page_title="NLP Resume Intelligence",
@@ -165,17 +168,19 @@ if st.button(
 
     # ---------------- HYBRID MATCH SCORE ----------------
 
+
     final_score = round(
         100
         * (
-            0.30 * semantic
-            + 0.20 * tfidf
-            + 0.10 * overlap
-            + 0.15 * skill_score
-            + 0.25 * requirement_score
+            weights["semantic_weight"] * semantic
+            + weights["tfidf_weight"] * tfidf
+            + weights["keyword_weight"] * overlap
+            + weights["skill_weight"] * skill_score
+            + weights["requirement_weight"] * requirement_score
         ),
         1,
     )
+
 
     # ---------------- METRICS ----------------
 
