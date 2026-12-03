@@ -37,7 +37,7 @@ def analyze_with_llm(resume: str, jd: str, deterministic: dict) -> str:
 
     prompt_template = load_prompt()
 
-     prompt = prompt_template.replace(
+    prompt = prompt_template.replace(
         "{{RESUME}}",
         resume[:limits["max_resume_chars"]]
     )
