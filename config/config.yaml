@@ -1,15 +1,19 @@
+
 project:
   name: NLP Resume Intelligence
   version: "1.0"
 
 llm:
-  provider: openai
-  model_env: OPENAI_MODEL
+  provider: google-gemini
+  model_env: GEMINI_MODEL
+  api_key_env: GEMINI_API_KEY
 
 matching:
-  tfidf_weight: 0.55
-  keyword_weight: 0.25
-  skill_weight: 0.20
+  semantic_weight: 0.30
+  tfidf_weight: 0.20
+  keyword_weight: 0.10
+  skill_weight: 0.15
+  requirement_weight: 0.25
 
 limits:
   max_resume_chars: 12000
