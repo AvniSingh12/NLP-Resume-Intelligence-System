@@ -3,6 +3,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from google import genai
+from app.config import load_config
 
 # Load .env from the project root
 load_dotenv(
@@ -29,18 +30,21 @@ def analyze_with_llm(resume: str, jd: str, deterministic: dict) -> str:
             "GEMINI_API_KEY is missing. Add it to the .env file."
         )
 
+    settings = load_config()
+    limits = settings["limits"]
+
     client = genai.Client(api_key=api_key)
 
     prompt_template = load_prompt()
 
-    prompt = prompt_template.replace(
+     prompt = prompt_template.replace(
         "{{RESUME}}",
-        resume[:12000]
+        resume[:limits["max_resume_chars"]]
     )
 
     prompt = prompt.replace(
         "{{JOB_DESCRIPTION}}",
-        jd[:10000]
+        jd[:limits["max_jd_chars"]]
     )
 
     prompt = prompt.replace(
